@@ -1,0 +1,83 @@
+server:
+  port: 8081
+  servlet:
+    context-path: /
+  
+  # Timeouts
+  connection-timeout: 30000
+  tomcat:
+    connection-timeout: 30000
+    max-connections: 1000
+    threads:
+      max: 50
+      min-spare: 5
+
+spring:
+  application:
+    name: config-service
+  
+  # Configuration EJB
+  ejb:
+    jndi:
+      url: "http-remoting://localhost:8080"
+      initial-context-factory: "org.wildfly.naming.client.WildFlyInitialContextFactory"
+      lookup-name: "ejb:/chesspong-ejb-1.0-SNAPSHOT/ConfigServiceBean!chesspong.ejb.service.ConfigServiceRemote"
+    
+    # Retry configuration
+    retry:
+      max-attempts: 3
+      backoff-delay: 1000
+  
+  # Cache configuration
+  cache:
+    type: simple
+    cache-names: gameConfig, pieceHP
+    caffeine:
+      spec: maximumSize=100,expireAfterAccess=300s
+
+# Logging
+logging:
+  level:
+    root: INFO
+    com.chesspong.configservice: DEBUG
+    org.springframework.web: INFO
+    org.hibernate: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/config-service.log
+    max-size: 10MB
+    max-history: 30
+
+# Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+      base-path: /actuator
+      path-mapping:
+        health: healthcheck
+  endpoint:
+    health:
+      show-details: always
+      probes:
+        enabled: true
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+# Custom properties
+app:
+  cache:
+    enabled: true
+    ttl-seconds: 300
+  ejb:
+    connection-timeout-ms: 5000
+    read-timeout-ms: 10000
+  security:
+    cors:
+      allowed-origins: "http://localhost:*"
+      allowed-methods: "GET,POST,PUT,DELETE,OPTIONS"

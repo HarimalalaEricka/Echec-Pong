@@ -1,0 +1,11 @@
+chesspong\model\Collision.class
+chesspong\model\Piece.class
+chesspong\ejb\service\ConfigServiceBean.class
+chesspong\ejb\entity\Configuration.class
+chesspong\model\EtatJeu.class
+chesspong\model\Balle.class
+chesspong\model\Plateau.class
+chesspong\ejb\service\ConfigServiceRemote.class
+chesspong\model\Barriere.class
+chesspong\model\Joueur.class
+chesspong\ejb\entity\PieceHP.class

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0" xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence
+                                 https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+    
+    <persistence-unit name="chesspongPU" transaction-type="JTA">
+        <jta-data-source>java:/ChessPongDS</jta-data-source>
+        
+        <properties>
+            <!-- DÉSACTIVER LE FORMAT MAPPER JSON - TRÈS IMPORTANT ! -->
+            <property name="hibernate.format_mapper" value="none"/>
+            
+            <!-- Autres propriétés si nécessaire -->
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+        </properties>
+    </persistence-unit>
+</persistence>
